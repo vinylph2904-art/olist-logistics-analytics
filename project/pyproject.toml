@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "olist-lakehouse"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "dbt-core>=1.8.0",
+    "dbt-duckdb>=1.8.0",
+    "duckdb>=1.0.0",
+    "joblib",
+    "lightgbm>=4.0.0",
+    "matplotlib>=3.7.0",
+    "numpy",
+    "pandas>=2.0.0",
+    "scikit-learn>=1.3.0",
+    "scipy",
+    "seaborn",
+    "shap>=0.45.0",
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyterlab"]
+lint = ["ruff"]
+
+[tool.setuptools.packages.find]
+include = ["src", "src.*", "web_dashboard"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"web_dashboard" = ["index.html", "css/*.css", "js/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

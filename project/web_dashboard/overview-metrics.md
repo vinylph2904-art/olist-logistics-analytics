@@ -1,0 +1,9 @@
+# Logistics Overview
+
+Page 01 uses `GET /api/logistics-overview` with inclusive ISO purchase dates (`start`, `end`) and repeated `customer_state` values. `GET /api/logistics-options` provides the bounds and defaults. The shared `grain=month|week|day` setting controls both trend charts. Weeks start on Monday and edge buckets include only dates in the selected range. The API also accepts repeated `seller_state` and an optional `category` for existing callers. These item filters must match the same item, and every order contributes at most once.
+
+Total Orders counts all orders in the filtered cohort. Delivered Orders counts orders with delivered status. OTD and Late Rate use the Gold delivery label population, and expectations use the promised calendar date. Average Fulfillment Cycle Time uses the chronological stages cohort shared with Fulfillment. The severity chart opens the corresponding cohort in Order Details. The state ranking opens Delivery Performance with the date and state filters.
+
+Actual and Promised Lead Time are averages in elapsed days from purchase, measured on the same labeled deliveries. Delivery Buffer is promised minus actual lead time. Average Delay Duration measures calendar days past promise among late deliveries. Severe Delay Share divides late orders delayed by at least seven calendar days by all late orders. The seven-day threshold is an analysis convention and can be changed in the shared severity bands.
+
+`GET /api/dashboard` adds delivered counts, delay duration, severe counts and severity bands to `logistics_overview.current` and the monthly `kpi_history`. It retains existing response fields. Each severity band includes its key, label and order count. `GET /api/logistics-orders` accepts the same month, state and status filters plus a band key in the existing `outcome` parameter. The response retains `orders` and `total`, with results capped at 50. Band drill-through sorts by delay rather than by lead time.

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Olist | Logistics Analytics</title>
+<meta content="Analyze Olist orders and delivery performance." name="description"/>
+<link href="/css/styles.css" rel="stylesheet"/>
+<script defer="" src="/js/api.js"></script>
+<script defer="" src="/js/charts.js"></script>
+<script defer="" src="/js/operations.js"></script>
+<script defer="" src="/js/order-inspection.js"></script>
+<script defer="" src="/js/filters.js"></script>
+<script defer="" src="/js/main.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside aria-label="Navigation" class="sidebar">
+<div class="brand"><span class="brand-mark">O</span><span>olist<span class="brand-dot">.</span><small>LOGISTICS ANALYTICS</small></span></div>
+<div class="nav-label">ANALYTICS</div>
+<a aria-current="page" class="nav-item active" data-nav="overview" href="#overview"><span class="nav-icon">▦</span> Logistics Overview</a>
+<a class="nav-item" data-nav="delivery" href="#delivery"><span class="nav-icon">◷</span> Order Fulfillment</a>
+<a class="nav-item" data-nav="products" href="#products"><span class="nav-icon">◇</span> Delivery Performance</a>
+<a class="nav-item" data-nav="customers" href="#customers"><span class="nav-icon">♧</span> Customer Experience</a>
+<a class="nav-item" data-nav="predictions" href="#predictions"><span class="nav-icon">◎</span> Delivery Risk Assessment</a>
+<a class="nav-item" data-nav="details" href="#details">Order Details</a><div class="sidebar-foot">Olist Project <span>v0.2</span></div>
+</aside>
+<main class="main">
+<header class="topbar">
+<div class="title-block"><span class="eyebrow" id="pageEyebrow">DASHBOARD / OVERVIEW</span><h1 id="pageTitle">Logistics Overview</h1><p class="subtitle" id="pageSubtitle">Delivery reliability and fulfillment speed.</p><p class="risk-page-note" data-page="predictions" hidden>Historical Simulation · Risk scores are used for ranking. Zones and actions follow the saved policy.</p></div>
+<div class="topbar-right">
+<span class="data-badge" id="dataBadge"><span class="badge-dot"></span> Historical data</span>
+<span class="updated-at" id="updatedAt"></span>
+</div>
+</header>
+<div aria-live="polite" class="notice" id="notice" role="status">Loading Gold data…</div>
+<form id="logisticsFilters" class="logistics-filters overview-slicers" data-page="overview" aria-label="Logistics Overview filters">
+  <fieldset class="overview-date-range">
+    <legend>Purchase Date</legend>
+    <input id="overviewStart" type="date" aria-label="Start date" required>
+    <span aria-hidden="true">–</span><input id="overviewEnd" type="date" aria-label="End date" required>
+  </fieldset>
+  <details id="overviewCustomers" class="overview-multi"><summary><span>Customer State</span><small>All</small></summary><div class="overview-multi-menu"><input type="search" aria-label="Search customer states" placeholder="Search states"><div class="overview-state-options"></div></div></details>
+  <button id="overviewReset" class="logistics-link" type="button">Reset</button>
+</form>
+<div id="overviewFilterChips" class="active-filters" data-page="overview" role="group" aria-label="Active filters" hidden></div>
+<section class="logistics-overview" data-page="overview" aria-label="Logistics Overview">
+  <div id="logisticsKpis" class="logistics-kpis" aria-label="Operations KPIs"></div>
+  <section class="chart-group overview-chart-group" data-group-id="overview-trends" aria-labelledby="overviewTrendsTitle">
+    <header class="chart-group-heading">
+      <h2 id="overviewTrendsTitle">Delivery Trends</h2>
+      <label class="tactical-field" data-scope="shared" data-control-id="overview-trends">Time granularity
+        <select id="overviewGrain" aria-controls="trendChart promiseChart"><option value="day">Daily</option><option value="month" selected>Monthly</option><option value="quarter">Quarterly</option><option value="year">Yearly</option></select>
+      </label>
+    </header>
+    <div class="logistics-charts logistics-charts-primary">
+    <section class="logistics-panel" aria-labelledby="trendTitle">
+      <header class="logistics-heading">
+        <h2 id="trendTitle">Order Volume &amp; Delivery Performance</h2>
+      </header>
+      <div class="logistics-legend"><span><i class="order-key"></i>Orders</span><span><i class="otd-key"></i>OTD</span></div>
+      <div id="trendChart"></div>
+    </section>
+    <section class="logistics-panel" aria-labelledby="promiseTitle">
+      <h2 id="promiseTitle">Actual vs. Promised Lead Time</h2>
+      <div class="logistics-legend"><span><i class="actual-key"></i>Actual</span><span><i class="promise-key"></i>Promised</span><span><i class="buffer-key"></i>Buffer</span></div>
+      <div id="promiseChart"></div>
+    </section>
+    </div>
+  </section>
+  <div class="logistics-charts logistics-charts-secondary">
+    <section class="logistics-panel" aria-labelledby="severityTitle">
+      <h2 id="severityTitle">Delivery Delay Severity</h2>
+      <div id="severityChart"></div>
+    </section>
+    <section class="logistics-panel" aria-labelledby="stateSummaryTitle">
+      <div class="logistics-heading"><h2 id="stateSummaryTitle">Delivery Performance by State</h2><select id="overviewStateMetric" class="severity-metric" data-scope="visual" data-control-id="state-ranking" aria-label="State ranking metric"><option value="orders">Late orders</option><option value="rate">Late rate</option></select></div>
+      <div class="state-rate-legend"><span id="stateScale"></span><i></i><span>0–20%+</span></div>
+      <div id="overviewStateRows"></div>
+    </section>
+  </div>
+</section>
+
+<section class="tactical-page" id="tacticalPage" data-page="delivery products customers predictions details" hidden>
+  <form id="tacticalFilters" class="overview-slicers" aria-label="Analytics filters"></form>
+  <div id="tacticalFilterChips" class="active-filters" role="group" aria-label="Active filters" hidden></div>
+  <div id="detailsToolbar" class="details-toolbar" role="group" aria-label="Order table controls" hidden></div>
+  <div id="tacticalContext"></div>
+  <div id="tacticalKpis" class="logistics-kpis tactical-kpis"></div>
+  <div id="tacticalContent"></div>
+</section>
+<dialog id="orderInspection" class="order-inspection" aria-labelledby="inspectionTitle">
+  <header class="inspection-header">
+    <div><h2 id="inspectionTitle">Order 360° View</h2><p id="inspectionOrderId"></p></div>
+    <form method="dialog"><button class="logistics-link">Close</button></form>
+  </header>
+  <div id="inspectionStatus" class="inspection-status" role="status" hidden></div>
+  <div id="inspectionPanel" class="inspection-panel" tabindex="0" aria-label="Order 360° sections" role="region" hidden></div>
+</dialog>
+<footer class="footer"><span id="footerSource">Source: Olist Gold warehouse · Purchase date</span><span id="footerScope">Historical observations</span></footer>
+</main>
+</div>
+</body>
+</html>
