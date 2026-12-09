@@ -10,7 +10,7 @@ predictions in `gold.fact_delivery_predictions`; the dashboard prediction tab
 reads that table. These results describe a retrospective test cohort, not live
 scoring of new orders.
 
-From the project root, install the package with `pip install -e .` in a Python
+From the project root, install the package with `pip install -e ".[pipeline]"` in a Python
 3.11 virtual environment and run:
 
 ```powershell

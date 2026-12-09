@@ -42,6 +42,7 @@ Mở <http://127.0.0.1:8501/>. Dừng máy chủ bằng `Ctrl+C`. Sau khi sửa 
 Sau khi cài môi trường và kiểm tra đủ 9 CSV trong `data/raw/`, chạy lần lượt:
 
 ```powershell
+.venv\Scripts\python.exe -m pip install -e ".[pipeline]"
 .venv\Scripts\python.exe -m src.ingestion.load_csv_to_duckdb
 .venv\Scripts\dbt.exe run --project-dir dbt_olist --profiles-dir dbt_olist
 .venv\Scripts\dbt.exe test --project-dir dbt_olist --profiles-dir dbt_olist
@@ -86,4 +87,4 @@ Script Chương 4 đọc kết quả ML sau khi dựng lại pipeline. Hình và
 
 ## Đóng gói
 
-Danh sách thư viện nằm trong `pyproject.toml`. Tệp `requirements.txt` trỏ đến package trong repo để các nền tảng triển khai dùng Procfile có thể cài qua pip. Git đang giữ 9 CSV và bản demo để CI và người clone repo có dữ liệu chạy ngay. DuckDB dựng lại, Parquet và các model sinh ra được bỏ qua trong Git.
+Dashboard chỉ cài DuckDB theo cấu hình mặc định trong `pyproject.toml`. Dùng extra `pipeline` để cài dbt và các thư viện huấn luyện khi dựng lại dữ liệu hoặc mô hình. Tệp `requirements.txt` trỏ đến package trong repo để các nền tảng triển khai dùng Procfile có thể cài qua pip. Git giữ 9 CSV và bản demo để CI và người clone repo có dữ liệu chạy ngay. DuckDB dựng lại, Parquet và các model sinh ra được bỏ qua trong Git.
